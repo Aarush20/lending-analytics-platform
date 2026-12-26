@@ -1,0 +1,11 @@
+# Copy to ~/.dbt/profiles.yml and set your project id.
+lending:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth          # uses `gcloud auth application-default login`
+      project: YOUR_PROJECT_ID
+      dataset: lending_marts
+      location: US
+      threads: 4

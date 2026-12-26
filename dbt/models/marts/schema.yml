@@ -1,0 +1,47 @@
+version: 2
+models:
+  - name: fct_loans
+    description: One row per issued loan. Grain = loan_id.
+    columns:
+      - name: loan_id
+        data_tests: [unique, not_null]
+      - name: funded_amnt
+        data_tests:
+          - not_null
+      - name: grade
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['A', 'B', 'C', 'D', 'E', 'F', 'G']}
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+      - name: borrower_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_borrower'), field: borrower_key}
+      - name: product_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_product'), field: product_key}
+      - name: state_code
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_geo'), field: state_code}
+  - name: dim_borrower
+    columns:
+      - name: borrower_key
+        data_tests: [unique, not_null]
+  - name: dim_product
+    columns:
+      - name: product_key
+        data_tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+  - name: dim_geo
+    columns:
+      - name: state_code
+        data_tests: [unique, not_null]

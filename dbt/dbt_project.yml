@@ -1,0 +1,11 @@
+name: lending
+version: "1.0.0"
+profile: lending
+model-paths: ["models"]
+test-paths: ["tests"]
+models:
+  lending:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
